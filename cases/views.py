@@ -28,18 +28,14 @@ def list_cases(request):
 
 @api_view(["GET"])
 def case_detail(request, case_id: int):
-    """
-    Get a single case by case_id.
-    """
+    """Get a single case by case_id."""
     case = get_object_or_404(Case, pk=case_id)
     return Response(CaseSerializer(case).data)
 
 
 @api_view(["POST", "DELETE"])
 def claim_case(request, case_id: int):
-    """
-    Claim or unclaim a case by changing its queue status.
-    """
+    """Claim or unclaim a case by changing its queue status."""
     case = get_object_or_404(Case, pk=case_id)
 
     try:
